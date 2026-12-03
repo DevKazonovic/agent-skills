@@ -15,7 +15,8 @@ One canvas, the whole system, details on click. The user wants to see everything
 3. **Plan the grid** (Layout below): which band each part sits in, and its column.
 4. **Write the file** in the format below, by hand with the Write tool. Save it in the project that owns the system, in the backend's `docs/reports/<topic>/<topic>.godeye.json`. The Godeye page lists every file whose name ends in `.godeye.json`. Start from `assets/example.json` when it helps.
 5. **Check once:** `python3 -I <skill-dir>/scripts/check.py <file>`. It runs the same checks as the Godeye page and also flags missing details and em or en dashes. Fix what it reports and run it once more.
-6. **Reply in a few lines:** the link `http://localhost:3783/godeye/<path>`, where `<path>` is the file's path under `~/Projects` without `.godeye.json`, then what the canvas covers, which box holds the part the user asked about, and anything that could not be mapped. To update a map, write the same file again; the link stays the same.
+6. **Send it to the Godeye server** when `~/.config/godeye/server.env` exists. That file names the server (`GODEYE_URL`) and its key (`GODEYE_KEY`), and the key never goes in a command, a reply or a file you write. Send the map with `set -a; . ~/.config/godeye/server.env; set +a; curl -fsS -X PUT -H "Authorization: Bearer $GODEYE_KEY" -H 'Content-Type: application/json' --data-binary @<file> "$GODEYE_URL/api/godeye/<path>"`, where `<path>` is the file's path under `~/Projects` without `.godeye.json`. If the server refuses it, quote its error in the reply.
+7. **Reply in a few lines:** the link `$GODEYE_URL/godeye/<path>` when the map was sent, otherwise `http://localhost:3783/godeye/<path>`, then what the canvas covers, which box holds the part the user asked about, and anything that could not be mapped. To update a map, write the same file again and send it again; the link stays the same.
 
 ## Format
 
