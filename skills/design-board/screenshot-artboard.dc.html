@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>__TITLE__</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: __WIDTH__px; height: __HEIGHT__px; overflow: hidden; background: #ffffff">
+<img src="__SRC__" alt="__ALT__" style="display: block; width: __WIDTH__px; height: __HEIGHT__px">
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":__WIDTH__,"height":__HEIGHT__}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
