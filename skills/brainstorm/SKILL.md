@@ -1,6 +1,6 @@
 ---
 name: brainstorm
-description: "Judge the user's idea or plan in short bullets: a verdict, the assumptions with corrections, a full brainstorm that keeps existing and new features apart, and the build order. Never agrees or praises. Runs only when invoked by name."
+description: "Judge the user's idea or plan: a verdict and the assumptions with corrections in short bullets, a full brainstorm as a table that keeps existing and new features apart, and a build order in plain sentences. Never agrees or praises. Runs only when invoked by name."
 disable-model-invocation: true
 argument-hint: <the idea or plan>
 ---
@@ -27,7 +27,7 @@ If the idea above is empty, judge what the user has been describing in this conv
 
 ## What to reply
 
-Reply with only these sections, in this order. Bullets only, one line each, simple English, most important first.
+Reply with only these sections, in this order, in simple English. Verdict and Assumptions and corrections are bullets, one line each, most important first. Brainstorm is a table. What I'd do is numbered steps.
 
 **Verdict**
 - One line on the idea as a whole: whether it is worth doing as described, and its weakest point.
@@ -37,12 +37,18 @@ Reply with only these sections, in this order. Bullets only, one line each, simp
 - Each wrong assumption, choice or claim in the idea, with the correction.
 
 **Brainstorm**
-- Your full brainstorm of the idea as you would build it: every part it needs, grouped under short sub-headings by area, with your pick for each open choice.
-- Keep existing and new apart: in each area, one line first on what already exists and gets reused or changed, then the new parts.
+- Your full brainstorm of the idea as you would build it, as one table with one row per part and these columns: Area, Status, Part, My pick.
+- Area: a short name grouping the parts, written on the first row of its group and left empty on the rows below it. Order the groups the way you would build them.
+- Status: "Exists" for a part used as it is, "Exists, changed" for a part reused with a change, "New" for a part to build. In each area, the existing rows come first.
+- Part: one plain sentence saying what the part is or does for the user or their customers, using the real names of pages and features.
+- My pick: your choice where the part had an open choice, in a few words; "-" when there was none.
 - A part that is not built yet is never "missing": the idea is only an idea, so present that part as a piece of the design. Call something missing only when it is a gap in a feature that already exists.
 
 **What I'd do**
-- The build order you recommend. Add an alternative only when it is genuinely close, in one line.
+- 3 to 6 numbered steps in the order you would build them.
+- Each step is one or two full sentences anyone understands without reading the table: what gets built, then what the user or their customers can do or see once it is done.
+- Use the same names as the table and plain words only: no shorthand, no internal terms, no noun stacks, no fragments.
+- Add an alternative only when it is genuinely close, in one line after the steps.
 
 Drop a section only when it has nothing real in it. Cut weak or generic points, but the Brainstorm covers the whole idea, not only the top points.
 
@@ -57,4 +63,4 @@ Drop a section only when it has nothing real in it. Cut weak or generic points, 
 End the reply after the sections and wait.
 
 - "go", "ok", "yes" or similar: do the **What I'd do** plan with any changes the user gave, without repeating the bullets.
-- Pushback or follow-up questions: answer in the same bullet style, under the same stance.
+- Pushback or follow-up questions: answer in the same style, under the same stance.
